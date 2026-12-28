@@ -1,0 +1,195 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Human vs Alien Court</title>
+
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;min-height:100vh;
+ display:flex;align-items:center;justify-content:center;
+ padding:18px;color:white;text-align:center;
+ font-family:Arial,sans-serif;
+ background:linear-gradient(135deg,#141e30,#243b55);
+ transition:background .7s;
+}
+body.s1{background:linear-gradient(135deg,#141e30,#243b55)}
+body.s2{background:linear-gradient(135deg,#42275a,#734b6d)}
+body.s3{background:linear-gradient(135deg,#134e5e,#71b280)}
+body.s4{background:linear-gradient(135deg,#360033,#0b8793)}
+body.s5{background:linear-gradient(135deg,#000428,#004e92)}
+body.final{background:linear-gradient(135deg,#11998e,#38ef7d)}
+
+.card{
+ width:100%;max-width:440px;padding:27px 22px;
+ border:1px solid #ffffff40;
+ background:#ffffff18;backdrop-filter:blur(16px);
+ border-radius:23px;box-shadow:0 15px 45px #0005;
+}
+.tag{font-size:11px;letter-spacing:2px;color:#b9ffdf}
+h1{font-size:26px}
+h2{font-size:21px}
+p{line-height:1.6;color:#eee}
+.question{font-size:19px;font-weight:bold;margin:25px 0}
+.progress{
+ height:8px;background:#ffffff30;
+ border-radius:20px;overflow:hidden;margin:20px 0;
+}
+.bar{height:100%;width:0;background:#50ffad;transition:.4s}
+button{
+ width:100%;padding:14px;margin:9px 0 0;
+ border:0;border-radius:12px;
+ background:white;color:#19243b;
+ font-size:15px;font-weight:bold;cursor:pointer;
+}
+button:active{transform:scale(.97)}
+#investigation,#result{display:none}
+.small{font-size:12px;color:#ddd}
+</style>
+</head>
+
+<body>
+<div class="card">
+
+<div id="welcome">
+<div class="tag">CONFIDENTIAL • HUMAN COURT</div>
+<h1>👽 ALIEN ACCUSATION!</h1>
+<h2>Official Investigation Portal</h2>
+<p>
+Someone has accused a person of being an alien.
+<br><br>
+Your mission is to investigate whether HE is actually an alien or a human.
+</p>
+<p><b>Suspect:</b> The person who sent you this link 😂</p>
+<button onclick="start()">ACCEPT INVESTIGATION 🔍</button>
+<p class="small">Warning: This investigation may destroy your alien theory.</p>
+</div>
+
+<div id="investigation">
+<div class="tag">HUMAN IDENTITY INVESTIGATION</div>
+<div class="progress"><div class="bar" id="bar"></div></div>
+<p id="step"></p>
+<h2 id="heading"></h2>
+<div class="question" id="question"></div>
+<div id="choices"></div>
+<p id="feedback"></p>
+</div>
+
+<div id="result">
+<div class="tag">FINAL COURT JUDGEMENT</div>
+<h1>⚖️ CASE CLOSED!</h1>
+<h1>🧑 HUMAN CONFIRMED!</h1>
+<p>Dear Investigator, after reviewing your answers...</p>
+<hr>
+<h2>FINAL VERDICT</h2>
+<h1>HE IS 100% HUMAN. ✅</h1>
+<p>Alien allegations: REJECTED ❌</p>
+<p>Human identity: APPROVED ✅</p>
+<hr>
+<h2>MESSAGE FOR YOU 👀</h2>
+<p>
+You called him an alien.<br>
+He challenged you to prove it.<br>
+You investigated the case.<br>
+But unfortunately...
+</p>
+<h2>YOU LOST THE CASE. 😂</h2>
+<p>
+He is not from another planet.<br>
+He's just a human with an extraordinary sense of humour.
+</p>
+<h1>CASE DISMISSED! 🧑‍⚖️</h1>
+<p class="small">Court decision: FINAL. No appeals accepted. 😂</p>
+<button onclick="location.reload()">INVESTIGATE AGAIN 🔄</button>
+</div>
+
+</div>
+
+<script>
+const tests=[
+{
+title:"BIOLOGICAL INVESTIGATION 🧬",
+q:"What happens when he skips lunch?",
+a:["He gets hungry 🍕","He charges using solar energy ☀️"],
+msg:"Food dependency confirmed!"
+},
+{
+title:"EMOTIONAL INVESTIGATION ❤️",
+q:"What happens when you don't reply to his message?",
+a:["He checks his phone 😂","He sends a telepathic signal 👽"],
+msg:"Human emotional behaviour detected!"
+},
+{
+title:"DAILY LIFE INVESTIGATION 😴",
+q:"What is his biggest enemy?",
+a:["Monday morning alarm ⏰","Intergalactic space police 🛸"],
+msg:"Typical human struggle confirmed!"
+},
+{
+title:"INTELLIGENCE INVESTIGATION 🧠",
+q:"Can he make mistakes?",
+a:["Yes, absolutely 😂","No, he is a perfect machine"],
+msg:"Human imperfections confirmed!"
+},
+{
+title:"FINAL IDENTITY TEST ⚖️",
+q:"After all this investigation, what is your verdict?",
+a:["He is an ALIEN 👽","He is a HUMAN 🧑"],
+msg:"Your answer has been recorded. Court is ready!"
+}
+];
+
+let n=0;
+
+function start(){
+ document.getElementById("welcome").style.display="none";
+ document.getElementById("investigation").style.display="block";
+ show();
+}
+
+function show(){
+ let t=tests[n];
+ document.body.className="s"+(n+1);
+ document.getElementById("step").innerText=
+ "STAGE "+(n+1)+" / "+tests.length;
+ document.getElementById("heading").innerText=t.title;
+ document.getElementById("question").innerText=t.q;
+ document.getElementById("bar").style.width=
+ (n/tests.length*100)+"%";
+ document.getElementById("feedback").innerText=
+ "Select your answer, Investigator.";
+
+ let c=document.getElementById("choices");
+ c.innerHTML="";
+ t.a.forEach((v,i)=>{
+ let b=document.createElement("button");
+ b.innerText=v;
+ b.onclick=()=>select(i);
+ c.appendChild(b);
+ });
+}
+
+function select(i){
+ document.getElementById("feedback").innerText=
+ "✅ "+tests[n].msg;
+ document.getElementById("choices").innerHTML=
+ "<button onclick='next()'>SUBMIT & CONTINUE ➜</button>";
+ document.getElementById("bar").style.width=
+ ((n+1)/tests.length*100)+"%";
+}
+
+function next(){
+ n++;
+ if(n<tests.length) show();
+ else{
+ document.getElementById("investigation").style.display="none";
+ document.getElementById("result").style.display="block";
+ document.body.className="final";
+ }
+}
+</script>
+</body>
+</html>
